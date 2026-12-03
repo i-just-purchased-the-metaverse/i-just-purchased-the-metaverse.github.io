@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Announcements - Jackson Thug Hunters HQ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    font-family: Tahoma, "Segoe UI", Verdana, Arial, sans-serif;
+    font-size: 10pt;
+    color: #222222;
+  }
+
+  a { color: #34345c; text-decoration: none; }
+  a:hover { color: #d00050; text-decoration: underline; }
+  a:visited { color: #6b5b95; }
+
+  /* ---------- TOP STRIP ---------- */
+  .topstrip {
+    background: #ffd6e8;
+    border-bottom: 1px solid #f4a8cb;
+    padding: 4px 8px;
+    font-size: 8pt;
+    color: #6d3d55;
+    text-align: center;
+    letter-spacing: .3px;
+  }
+
+  /* ---------- HEADER ---------- */
+  .header {
+    background: #ffe9f2;
+    border-bottom: 2px solid #f4a8cb;
+    padding: 8px 10px 7px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .logo {
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 26px;
+    font-weight: bold;
+    font-style: italic;
+    letter-spacing: -.5px;
+    line-height: 1;
+    color: #1a5fd0;
+    text-shadow: 1px 1px 0 #ffffff;
+  }
+  .logo span { color: #e0407f; }
+  .logo small {
+    display: block;
+    font-size: 8pt;
+    font-style: normal;
+    font-weight: normal;
+    letter-spacing: 1.5px;
+    color: #8a5570;
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+  .topnav { font-size: 9pt; white-space: nowrap; }
+  .topnav a { margin-left: 9px; }
+  .topnav a.active { color: #d00050; font-weight: bold; }
+
+  /* ---------- BOARD BAR ---------- */
+  .boardbar {
+    background: #e6efff;
+    border-bottom: 1px solid #b9cff0;
+    padding: 5px 8px;
+    font-size: 9pt;
+    line-height: 1.9;
+  }
+  .boardbar a { margin-right: 2px; }
+  .boardbar .cur { font-weight: bold; color: #d00050; }
+  .boardbar .sep { color: #b9cff0; margin-right: 2px; }
+
+  /* ---------- PAGE BODY ---------- */
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px 10px 30px;
+  }
+
+  .pagehead {
+    border-bottom: 1px solid #d9d9d9;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+  .pagehead h1 {
+    margin: 0 0 3px;
+    font-size: 15pt;
+    color: #0f0c5d;
+    letter-spacing: -.3px;
+  }
+  .pagehead .sub {
+    font-size: 8pt;
+    color: #777777;
+  }
+
+  /* ---------- POSTS ---------- */
+  table.post {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 6px;
+    background: #ffffff;
+  }
+  table.post td.doubledash {
+    width: 26px;
+    vertical-align: top;
+    text-align: right;
+    padding: 6px 4px 0 0;
+    color: #d9d9d9;
+    font-size: 10pt;
+  }
+  table.post td.reply {
+    border: 1px solid #d9d9d9;
+    background: #f9f9f9;
+    padding: 6px 8px 8px;
+  }
+  table.post.sticky td.reply {
+    background: #fffaf2;
+    border-color: #ecd9b8;
+  }
+  table.post.news td.reply {
+    background: #f5f9ff;
+    border-color: #c9dcf5;
+  }
+
+  .intro { margin: 0 0 6px; font-size: 9pt; line-height: 1.5; }
+  .intro input { margin: 0 4px 0 0; vertical-align: -1px; }
+
+  .subject { color: #0f0c5d; font-weight: bold; }
+  .name { color: #117743; font-weight: bold; }
+  .trip { color: #117743; }
+  .date { color: #777777; }
+  .postno { color: #34345c; }
+  .tag {
+    color: #d00050;
+    font-weight: bold;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+
+  blockquote {
+    margin: 0;
+    padding: 0;
+    font-size: 10pt;
+    line-height: 1.55;
+  }
+  blockquote p { margin: 0 0 8px; }
+  blockquote p:last-child { margin-bottom: 0; }
+  .quote { color: #789922; }
+
+  .empty {
+    border: 1px dashed #d9d9d9;
+    padding: 18px;
+    text-align: center;
+    color: #888888;
+    font-size: 9pt;
+    margin-bottom: 12px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer {
+    border-top: 1px solid #d9d9d9;
+    margin-top: 18px;
+    padding-top: 10px;
+    text-align: center;
+    font-size: 8pt;
+    color: #888888;
+    line-height: 1.9;
+  }
+  .footer .links { margin-bottom: 4px; }
+  .footer .links a { margin: 0 5px; }
+
+  @media (max-width: 620px) {
+    .header { flex-direction: column; align-items: flex-start; }
+    .topnav a { margin-left: 0; margin-right: 10px; }
+    table.post td.doubledash { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topstrip">
+  JACKSON THUG HUNTERS HQ &mdash; ANNOUNCEMENTS BOARD &mdash; READ-ONLY
+</div>
+
+<div class="header">
+  <div class="logo">
+    jackson<span>thughunters</span>.hq
+    <small>Official Announcements</small>
+  </div>
+  <div class="topnav">
+    <a href="#">Home</a>
+    <a href="#">Boards</a>
+    <a href="#">Catalog</a>
+    <a href="#">Archive</a>
+    <a href="#">Random</a>
+    <a href="#" class="active">Rules</a>
+  </div>
+</div>
+
+<div class="boardbar">
+  <a href="#" class="cur">/hq/</a><span class="sep">-</span>
+  <a href="#">/hunts/</a><span class="sep">-</span>
+  <a href="#">/dogs/</a><span class="sep">-</span>
+  <a href="#">/gear/</a><span class="sep">-</span>
+  <a href="#">/cook/</a><span class="sep">-</span>
+  <a href="#">/misc/</a>
+</div>
+
+<div class="wrap">
+
+  <div class="pagehead">
+    <h1>/hq/ &mdash; Announcements</h1>
+    <div class="sub">Official club notices. Posted by officers only. No replies.</div>
+  </div>
+
+  <!-- ============================================================
+       TO ADD AN ANNOUNCEMENT: copy a <table class="post ..."> block
+       below, paste it above this comment, and edit the subject,
+       date, number, and body text. Numbers count down, not up.
+       ============================================================ -->
+
+  <table class="post sticky">
+    <tr>
+      <td class="doubledash">&gt;&gt;</td>
+      <td class="reply">
+        <p class="intro">
+          <input type="checkbox">
+          <span class="tag">[Sticky]</span>
+          <span class="subject">Read this before anything else</span>
+          <span class="name">R. Doolittle</span>
+          <span class="trip">!!Pres</span>
+          <span class="date">12/03/26(Thu)06:12:04</span>
+          <span class="postno">No.<a href="#">0004</a></span>
+        </p>
+        <blockquote>
+          <p>This board is for club announcements and nothing else. Officers post here, everybody else reads.</p>
+          <p>If you need something put up, tell an officer at the meeting or call the house. Don't send it through the guestbook, half of it never gets read.</p>
+        </blockquote>
+      </td>
+    </tr>
+  </table>
+
+  <table class="post">
+    <tr>
+      <td class="doubledash">&gt;&gt;</td>
+      <td class="reply">
+        <p class="intro">
+          <input type="checkbox">
+          <span class="subject">Saturday meeting moved to 6AM</span>
+          <span class="name">B. Ann Tran</span>
+          <span class="trip">!!Sec</span>
+          <span class="date">12/02/26(Wed)19:44:51</span>
+          <span class="postno">No.<a href="#">0003</a></span>
+        </p>
+        <blockquote>
+          <p>Feed store opens at six now, so the meeting is at six. Back lot, same as always.</p>
+          <p>Bring your dues if you haven't paid. Bring a chair, there's only four left that aren't broke.</p>
+        </blockquote>
+      </td>
+    </tr>
+  </table>
+
+
+  <!-- Empty state. Delete this block once you have announcements up. -->
+  <div class="empty">
+    No further announcements.
+  </div>
+
+  <div class="footer">
+    <div class="links">
+      <a href="#">Home</a> &middot;
+      <a href="#">Boards</a> &middot;
+      <a href="#">Catalog</a> &middot;
+      <a href="#">Archive</a> &middot;
+      <a href="#">Random</a> &middot;
+      <a href="#">Rules</a>
+    </div>
+    <div>
+      Jackson Thug Hunters HQ &mdash; est. 1997 &mdash; announcements posted by club officers<br>
+      Best viewed at 1024x768 &middot; <a href="#">Contact the secretary</a>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
